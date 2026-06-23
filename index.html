@@ -1,0 +1,1291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PHM Premium - Plataforma de Medicina Prehospitalaria</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           VARIABLES GLOBALES Y CONFIGURACIÓN DEL TEMA (PREMIUM DARK)
+           ========================================================================== */
+        :root {
+            --bg-main: #060b13;
+            --bg-surface: rgba(15, 23, 42, 0.75);
+            --bg-surface-solid: #0f172a;
+            --accent-primary: #00f2fe;
+            --accent-secondary: #4facfe;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --border-color: rgba(255, 255, 255, 0.08);
+            
+            /* Paleta de Emergencia (Triage) */
+            --color-rojo: #ef4444;
+            --color-amarillo: #f59e0b;
+            --color-verde: #10b981;
+            --color-negro: #1e293b;
+            
+            --font-main: 'Plus Jakarta Sans', sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+            --shadow-premium: 0 20px 40px -15px rgba(0, 0, 0, 0.5);
+            --transition-smooth: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(0, 242, 254, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, rgba(79, 172, 254, 0.05) 0%, transparent 40%);
+        }
+
+        /* Barra de desplazamiento premium */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-main);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-primary);
+        }
+
+        /* ==========================================================================
+           ESTILOS DEL NAV Y HEADER (GLASSMORPHISM)
+           ========================================================================== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(6, 11, 19, 0.8);
+            backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1.2rem 4%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 800;
+            font-size: 1.4rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-main);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-primary);
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* ==========================================================================
+           HERO SECTION
+           ========================================================================== */
+        .hero {
+            padding: 12rem 4% 6rem 4%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .badge-premium {
+            background: rgba(0, 242, 254, 0.1);
+            border: 1px solid rgba(0, 242, 254, 0.2);
+            color: var(--accent-primary);
+            padding: 0.5rem 1.2rem;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+            letter-spacing: -1px;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #fff 30%, var(--text-muted) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            color: var(--text-muted);
+            font-size: 1.15rem;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 3rem;
+            border-top: 1px solid var(--border-color);
+            padding-top: 2rem;
+        }
+
+        .stat-item h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-primary);
+            font-family: var(--font-mono);
+        }
+
+        .stat-item p {
+            font-size: 0.85rem;
+            margin-bottom: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .hero-visual {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .pulse-card {
+            background: var(--bg-surface);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 2.5rem;
+            width: 100%;
+            max-width: 450px;
+            box-shadow: var(--shadow-premium);
+            position: relative;
+            z-index: 2;
+        }
+
+        .ecg-grid {
+            width: 100%;
+            height: 120px;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            position: relative;
+            overflow: hidden;
+            margin: 1.5rem 0;
+        }
+
+        /* Animación SVG para simular ECG Premium */
+        .ecg-line {
+            stroke: var(--accent-primary);
+            stroke-width: 3;
+            fill: none;
+            stroke-dasharray: 1000;
+            stroke-dashoffset: 1000;
+            animation: drawPulse 4s linear infinite;
+        }
+
+        @keyframes drawPulse {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* ==========================================================================
+           CONTENEDORES PRINCIPALES Y ESTRUCTURA DE TABS
+           ========================================================================== */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 4% 8rem 4%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Tableros de información (Grid) */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 6rem;
+        }
+
+        .premium-card {
+            background: var(--bg-surface);
+            backdrop-filter: blur(12px);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2.5rem;
+            transition: var(--transition-smooth);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .premium-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--accent-primary), transparent);
+            transform: translateX(-100%);
+            transition: var(--transition-smooth);
+        }
+
+        .premium-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 242, 254, 0.2);
+            box-shadow: 0 30px 60px -20px rgba(0, 242, 254, 0.1);
+        }
+
+        .premium-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .card-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--accent-primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .premium-card h3 {
+            font-size: 1.35rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .premium-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        /* ==========================================================================
+           INTERACTIVIDAD: PROTOCOLO XABCDE
+           ========================================================================== */
+        .protocol-explorer {
+            display: flex;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            overflow: hidden;
+            min-height: 500px;
+            margin-bottom: 6rem;
+        }
+
+        .protocol-sidebar {
+            width: 30%;
+            border-right: 1px solid var(--border-color);
+            background: rgba(15, 23, 42, 0.4);
+        }
+
+        .protocol-tab {
+            padding: 2rem;
+            border-bottom: 1px solid var(--border-color);
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .protocol-tab:last-child {
+            border-bottom: none;
+        }
+
+        .protocol-tab:hover {
+            background: rgba(255,255,255,0.02);
+        }
+
+        .protocol-tab.active {
+            background: rgba(0, 242, 254, 0.05);
+            position: relative;
+        }
+
+        .protocol-tab.active::after {
+            content: '';
+            position: absolute;
+            right: -1px;
+            top: 0;
+            height: 100%;
+            width: 3px;
+            background: var(--accent-primary);
+        }
+
+        .letter-box {
+            width: 45px;
+            height: 45px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 1.3rem;
+            font-family: var(--font-mono);
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            transition: var(--transition-smooth);
+        }
+
+        .protocol-tab.active .letter-box {
+            background: var(--accent-primary);
+            color: var(--bg-main);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.4);
+        }
+
+        .tab-title-text h4 {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        .tab-title-text p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .protocol-content {
+            width: 70%;
+            padding: 4rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .content-panel {
+            display: none;
+            animation: fadeIn 0.5s ease forwards;
+        }
+
+        .content-panel.active {
+            display: block;
+        }
+
+        .protocol-actions {
+            margin-top: 2rem;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+        }
+
+        .action-box {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-color);
+            padding: 1.5rem;
+            border-radius: 14px;
+        }
+
+        .action-box h5 {
+            color: var(--accent-primary);
+            font-size: 1rem;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ==========================================================================
+           INTERACTIVIDAD: SIMULADOR DE TRIAGE START
+           ========================================================================== */
+        .simulator-layout {
+            background: var(--bg-surface-solid);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 3.5rem;
+            box-shadow: var(--shadow-premium);
+            margin-bottom: 6rem;
+        }
+
+        .sim-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 2rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .sim-meta {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .case-container {
+            background: rgba(6, 11, 19, 0.6);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2.5rem;
+            margin-bottom: 2.5rem;
+            position: relative;
+        }
+
+        .case-param-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .param-badge {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .param-badge span {
+            display: block;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            margin-bottom: 0.25rem;
+        }
+
+        .param-badge strong {
+            font-family: var(--font-mono);
+            font-size: 1.1rem;
+            color: var(--text-main);
+        }
+
+        .triage-buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+        }
+
+        .btn-triage {
+            padding: 1.5rem;
+            border: none;
+            border-radius: 16px;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            color: #fff;
+        }
+
+        .btn-rojo { background: var(--color-rojo); box-shadow: 0 8px 24px -6px rgba(239, 68, 68, 0.4); }
+        .btn-amarillo { background: var(--color-amarillo); box-shadow: 0 8px 24px -6px rgba(245, 158, 11, 0.4); color: #000; }
+        .btn-verde { background: var(--color-verde); box-shadow: 0 8px 24px -6px rgba(16, 185, 129, 0.4); }
+        .btn-negro { background: var(--color-negro); box-shadow: 0 8px 24px -6px rgba(30, 41, 59, 0.4); }
+
+        .btn-triage:hover {
+            transform: scale(1.04);
+            filter: brightness(1.15);
+        }
+
+        /* Feedback modal / box */
+        .feedback-box {
+            margin-top: 2rem;
+            padding: 1.5rem;
+            border-radius: 12px;
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        /* ==========================================================================
+           INTERACTIVIDAD: SIMULADOR DE EXAMEN CLÍNICO (QUIZ)
+           ========================================================================== */
+        .quiz-container {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 3.5rem;
+        }
+
+        .options-list {
+            list-style: none;
+            margin-top: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .option-item {
+            background: rgba(255,255,255,0.02);
+            border: 1px solid var(--border-color);
+            padding: 1.25rem 2rem;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: var(--transition-smooth);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .option-item:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: var(--accent-primary);
+        }
+
+        .option-item.correct {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: var(--color-verde);
+        }
+
+        .option-item.incorrect {
+            background: rgba(239, 68, 68, 0.15);
+            border-color: var(--color-rojo);
+        }
+
+        .radio-circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid var(--text-muted);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .option-item.correct .radio-circle {
+            border-color: var(--color-verde);
+            background: var(--color-verde);
+        }
+
+        /* ==========================================================================
+           ANIMACIONES Y FOOTER PRESTIGIO
+           ========================================================================== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            border-top: 1px solid var(--border-color);
+            padding: 4rem 4% 2rem 4%;
+            background: #030712;
+            text-align: center;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .footer-credits {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Responsividad de alto nivel */
+        @media (max-width: 1024px) {
+            .hero { flex-direction: column; text-align: center; padding-top: 10rem; }
+            .hero-p { margin: 0 auto 2.5rem auto; }
+            .hero-stats { justify-content: center; }
+            .protocol-explorer { flex-direction: column; }
+            .protocol-sidebar { width: 100%; display: flex; overflow-x: auto; }
+            .protocol-content { width: 100%; padding: 2rem; }
+            .protocol-tab { padding: 1.2rem; flex-shrink: 0; }
+            .triage-buttons { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">
+            <i class="fa-solid fa-heart-pulse"></i> PHM CORE
+        </div>
+        <ul class="nav-links">
+            <li><a href="#inicio" class="active">Inicio</a></li>
+            <li><a href="#fundamentos">Fundamentos</a></li>
+            <li><a href="#protocolos">Protocolos</a></li>
+            <li><a href="#triage">Simulador START</a></li>
+            <li><a href="#evaluacion">Evaluación</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero" id="inicio">
+        <div class="hero-content">
+            <div class="badge-premium">
+                <i class="fa-solid fa-star-of-life"></i> Soporte Vital Avanzado y Crítico
+            </div>
+            <h1><span>La Ciencia del Cuidado</span><br>Prehospitalario</h1>
+            <p>Explora la arquitectura operativa, fisiopatología y toma de decisiones críticas en el entorno extrahospitalario. Donde los minutos dictan el pronóstico de supervivencia.</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <h3 id="stat-cases">0</h3>
+                    <p>Casos Clínicos</p>
+                </div>
+                <div class="stat-item">
+                    <h3>10 <span style="font-size:1rem;color:var(--text-muted)">Min</span></h3>
+                    <p>Platino en Trauma</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100%</h3>
+                    <p>Protocolar</p>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="pulse-card">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-weight:600; font-size:0.9rem; color:var(--text-muted)">MONITOR MULTIPARAMÉTRICO</span>
+                    <span style="color:var(--color-verde); font-size:0.8rem;"><i class="fa-solid fa-circle pulse"></i> SINCRONIZADO</span>
+                </div>
+                <div class="ecg-grid">
+                    <svg viewBox="0 0 500 100" style="width:100%; height:100%;">
+                        <path class="ecg-line" d="M0,50 L150,50 L160,30 L170,70 L180,50 L220,50 L225,10 L235,90 L245,50 L350,50 L360,30 L370,70 L380,50 L500,50" />
+                    </svg>
+                </div>
+                <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:10px; text-align:center;">
+                    <div><span style="font-size:0.75rem; color:var(--text-muted)">FC</span><h4 style="font-size:1.5rem; color:var(--color-verde);">72</h4></div>
+                    <div><span style="font-size:0.75rem; color:var(--text-muted)">SpO2</span><h4 style="font-size:1.5rem; color:var(--accent-primary);">98%</h4></div>
+                    <div><span style="font-size:0.75rem; color:var(--text-muted)">PA</span><h4 style="font-size:1.5rem; color:var(--color-amarillo);">120/80</h4></div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+
+        <section id="fundamentos" style="padding-top: 6rem;">
+            <div class="section-title">
+                <h2>Objetivos y Datos Informativos</h2>
+                <p>La medicina prehospitalaria no es una mera extensión de las salas de urgencias, sino una disciplina científica autónoma adaptada a entornos hostiles y dinámicos.</p>
+            </div>
+
+            <div class="dashboard-grid">
+                <div class="premium-card">
+                    <div class="card-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+                    <h3>La Hora Dorada</h3>
+                    <p>Concepto fisiopatológico clave que determina que un paciente con trauma grave o shock distributivo tiene tasas de supervivencia drásticamente superiores si recibe tratamiento quirúrgico definitivo dentro de los primeros 60 minutos del evento inicial.</p>
+                </div>
+                <div class="premium-card">
+                    <div class="card-icon"><i class="fa-solid fa-shield-heart"></i></div>
+                    <h3>Preservación Homeostática</h3>
+                    <p>El objetivo principal es estabilizar las funciones vitales. Esto incluye la protección de la vía aérea permeabilizada, el control inmediato de hemorragias masivas exanguinantes y la prevención de la triada de la muerte (hipotermia, acidosis y coagulopatía).</p>
+                </div>
+                <div class="premium-card">
+                    <div class="card-icon"><i class="fa-solid fa-truck-medical"></i></div>
+                    <h3>Mitigación Morbilidad</h3>
+                    <p>A través de intervenciones tempranas y transporte seguro a la unidad hospitalaria adecuada según la complejidad del cuadro clínico (Red de Trauma, Centros de Ictus, o Unidades Coronarias), reduciendo secuelas permanentes.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="protocolos" style="padding-top: 6rem;">
+            <div class="section-title">
+                <h2>Protocolo Sistémico XABCDE</h2>
+                <p>El estándar internacional de oro para la evaluación y manejo inicial del paciente crítico en el trauma extrahospitalario.</p>
+            </div>
+
+            <div class="protocol-explorer">
+                <div class="protocol-sidebar">
+                    <div class="protocol-tab active" onclick="switchProtocol(0)">
+                        <div class="letter-box">X</div>
+                        <div class="tab-title-text">
+                            <h4>Hemorragia Exanguinante</h4>
+                            <p>Control de sangrado crítico</p>
+                        </div>
+                    </div>
+                    <div class="protocol-tab" onclick="switchProtocol(1)">
+                        <div class="letter-box">A</div>
+                        <div class="tab-title-text">
+                            <h4>Vía Aérea</h4>
+                            <p>Permeabilización y control cervical</p>
+                        </div>
+                    </div>
+                    <div class="protocol-tab" onclick="switchProtocol(2)">
+                        <div class="letter-box">B</div>
+                        <div class="tab-title-text">
+                            <h4>Ventilación</h4>
+                            <p>Respiración e intercambio de gases</p>
+                        </div>
+                    </div>
+                    <div class="protocol-tab" onclick="switchProtocol(3)">
+                        <div class="letter-box">C</div>
+                        <div class="tab-title-text">
+                            <h4>Circulación</h4>
+                            <p>Perfusión y control hemodinámico</p>
+                        </div>
+                    </div>
+                    <div class="protocol-tab" onclick="switchProtocol(4)">
+                        <div class="letter-box">D</div>
+                        <div class="tab-title-text">
+                            <h4>Déficit Neurológico</h4>
+                            <p>Evaluación de Glasgow y pupilas</p>
+                        </div>
+                    </div>
+                    <div class="protocol-tab" onclick="switchProtocol(5)">
+                        <div class="letter-box">E</div>
+                        <div class="tab-title-text">
+                            <h4>Exposición</h4>
+                            <p>Exploración y prevención de hipotermia</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="protocol-content">
+                    <div class="content-panel active">
+                        <h3 style="font-size:1.8rem; margin-bottom:1rem; color:var(--accent-primary);">X - Hemorragia Exanguinante</h3>
+                        <p style="color:var(--text-muted); margin-bottom:1.5rem;">Constituye la primera causa de muerte evitable en trauma. Ninguna otra maniobra precede al control de una hemorragia masiva en extremidades o sitios de unión.</p>
+                        <div class="protocol-actions">
+                            <div class="action-box">
+                                <h5><i class="fa-solid fa-bandaged"></i> Torniquete Rígido</h5>
+                                <p style="font-size:0.85rem; color:var(--text-muted);">Colocación de 5 a 7 cm proximal a la herida, directo sobre la piel, evitando articulaciones. Ajustar hasta abolir pulso distal.</p>
+                            </div>
+                            <div class="action-box">
+                                <h5><i class="fa-solid fa-kit-medical"></i> Agentes Hemostáticos</h5>
+                                <p style="font-size:0.85rem; color:var(--text-muted);">Empaquetamiento de heridas con gasas impregnadas en caolín o quitosano, aplicando presión sostenida por 3 minutos.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-panel">
+                        <h3 style="font-size:1.8rem; margin-bottom:1rem; color:var(--accent-primary);">A - Vía Aérea con Control Cervical</h3>
+                        <p style="color:var(--text-muted); margin-bottom:1.5rem;">Evaluación de la permeabilidad de la vía aérea. Si el paciente habla, la vía aérea está abierta. En trauma, mantener siempre la alineación manual neutra de la columna cervical.</p>
+                        <div class="protocol-actions">
+                            <div class="action-box">
+                                <h5><i class="fa-solid fa-head-side-mask"></i> Maniobras Manuales</h5>
+                                <p style="font-size:0.85rem; color:var(--text-muted);">Tracción mandibular preferencial en sospecha de trauma para evitar daño medular, o inclinación de cabeza/levantamiento de mentón en patologías médicas.</p>
+                            </div>
+                            <div class="action-box">
+                                <h5><i class="fa-solid fa-lungs"></i> Dispositivos Adjuntos</h5>
+                                <p style="font-size:0.85rem; color:var(--text-muted);">Cánulas nasofaringeas o dispositivo supraglótico (mascarilla laríngea/tubo laríngeo) si el reflejo nauseoso está abolido.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-panel">
+                        <h3 style="font-size:1.8rem; margin-bottom:1rem; color:var(--accent-primary);">B - Ventilación y Respiración</h3>
+                        <p style="color:var(--text-muted); margin-bottom:1.5rem;">Inspección, auscultación y palpación del tórax. Descartar amenazas letales inmediatas: Neumotórax a tensión, Neumotórax abierto y Tórax inestable.</p>
+                        <div class="protocol-actions">
+                            <div class="action-box">
+                                <h5><i class="fa-solid fa-stethoscope"></i> Auscultación Bilateral</h5>
+                                <p style="font-size:0.85rem; color:var(--text-muted);">Verificar murmullo vesicular simétrico en líneas medioclaviculares y axilares medias.</p>
+                            </div>
+                            <div class="action-box">
+                                <h5><i class="fa-solid fa-needle"></i> Descompresión con Aguja</h5>
+                                <p style="font-size:0.85rem; color:var(--text-muted);">Ante sospecha clínica de neumotórax a tensión, descompresión inmediata en el 5to espacio intercostal línea axilar anterior.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-panel">
+                        <h3 style="font-size:1.8rem; margin-bottom:1rem; color:var(--accent-primary);">C - Circulación y Perfusión</h3>
+                        <p style="color:var(--text-muted); margin-bottom:1.5rem;">Evaluación cualitativa del estado hemodinámico a través del color, temperatura, humedad de la piel, tiempo de llenado capilar y características del pulso (radial vs carotídeo).</p>
+                        <div class="protocol-actions">
+                            <div class="action-box">
+                                <h5><i class="fa-solid fa-dropper"></i> Accesos Vasculares</h5>
+                                <p style="font-size:0.85rem; color:var(--text-muted);">Establecimiento de dos catéteres periféricos de grueso calibre (14G o 16G) o acceso intraóseo si falla el periférico.</p>
+                            </div>
+                            <div class="action-box">
+                                <h5><i class="fa-solid fa-faucet"></i> Reanimación Hipotensiva</h5>
+                                <p style="font-size:0.85rem; color:var(--text-muted);">Administración medida de fluidos (Cristaloides isotónicos) buscando mantener perfusión orgánica basal sin romper coágulos inestables.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-panel">
+                        <h3 style="font-size:1.8rem; margin-bottom:1rem; color:var(--accent-primary);">D - Déficit Neurológico</h3>
+                        <p style="color:var(--text-muted); margin-bottom:1.5rem;">Determinación rápida del estado de conciencia y reactividad cerebral mediante herramientas estandarizadas internacionales.</p>
+                        <div class="protocol-actions">
+                            <div class="action-box">
+                                <h5><i class="fa-solid fa-brain"></i> Escala AVDI / GCS</h5>
+                                <p style="font-size:0.85rem; color:var(--text-muted);">Clasificación rápida en Alerta, respuesta a Voz, Dolor o Inconsciente. Cálculo estricto de la Escala de Coma de Glasgow.</p>
+                            </div>
+                            <div class="action-box">
+                                <h5><i class="fa-solid fa-eye"></i> Simetría Pupilar</h5>
+                                <p style="font-size:0.85rem; color:var(--text-muted);">Evaluación de tamaño (isocoria, anisocoria) y reactividad lumínica para descartar herniación cerebral inminente.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="content-panel">
+                        <h3 style="font-size:1.8rem; margin-bottom:1rem; color:var(--accent-primary);">E - Exposición y Control Ambiental</h3>
+                        <p style="color:var(--text-muted); margin-bottom:1.5rem;">Corte estratégico de prendas para inspección de lesiones ocultas, seguido inmediatamente de protección térmica rigurosa.</p>
+                        <div class="protocol-actions">
+                            <div class="action-box">
+                                <h5><i class="fa-solid fa-scissors"></i> Exposición Total</h5>
+                                <p style="font-size:0.85rem; color:var(--text-muted);">Remoción de ropa evitando movimientos bruscos de la economía corporal que puedan agravar fracturas.</p>
+                            </div>
+                            <div class="action-box">
+                                <h5><i class="fa-solid fa-temperature-arrow-up"></i> Mantas Térmicas</h5>
+                                <p style="font-size:0.85rem; color:var(--text-muted);">Uso de mantas reflectantes y fluidos tibios si están disponibles para combatir activamente la hipotermia sistémica.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="triage" style="padding-top: 6rem;">
+            <div class="section-title">
+                <h2>Simulador Avanzado de Triage S.T.A.R.T.</h2>
+                <p>El método Simple Triage and Rapid Treatment es el estándar en Incidentes con Múltiples Víctimas (IMV). Toma decisiones bajo presión.</p>
+            </div>
+
+            <div class="simulator-layout">
+                <div class="sim-header">
+                    <div>
+                        <span class="badge-premium" style="margin-bottom: 0.5rem;"><i class="fa-solid fa-clock"></i> TIEMPO REAL CRÍTICO</span>
+                        <h3>Escenario de Incidente Masivo</h3>
+                    </div>
+                    <div class="sim-meta">
+                        <div>Puntaje: <strong id="sim-score" style="color:var(--accent-primary); font-family:var(--font-mono)">0</strong></div>
+                        <div>Caso Actual: <strong id="sim-case-num" style="font-family:var(--font-mono)">1</strong>/5</div>
+                    </div>
+                </div>
+
+                <div class="case-container">
+                    <p id="case-description" style="font-size: 1.2rem; font-weight: 500;">Cargando caso de emergencia...</p>
+                    
+                    <div class="case-param-grid">
+                        <div class="param-badge">
+                            <span>Marcha (¿Camina?)</span>
+                            <strong id="p-ambulatorio">-</strong>
+                        </div>
+                        <div class="param-badge">
+                            <span>Frec. Respiratoria</span>
+                            <strong id="p-respiracion">-</strong>
+                        </div>
+                        <div class="param-badge">
+                            <span>Perfusión (Pulso/Llenado)</span>
+                            <strong id="p-perfusion">-</strong>
+                        </div>
+                        <div class="param-badge">
+                            <span>Estado Mental</span>
+                            <strong id="p-mental">-</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="triage-buttons">
+                    <button class="btn-triage btn-verde" onclick="evaluateTriage('VERDE')">
+                        <i class="fa-solid fa-person-walking"></i> VERDE
+                        <span style="font-size:0.75rem; font-weight:400; opacity:0.8;">Leve / Ambulatorio</span>
+                    </button>
+                    <button class="btn-triage btn-amarillo" onclick="evaluateTriage('AMARILLO')">
+                        <i class="fa-solid fa-bed-pulse"></i> AMARILLO
+                        <span style="font-size:0.75rem; font-weight:400; opacity:0.8;">Diferido / Estable</span>
+                    </button>
+                    <button class="btn-triage btn-rojo" onclick="evaluateTriage('ROJO')">
+                        <i class="fa-solid fa-triangle-exclamation"></i> ROJO
+                        <span style="font-size:0.75rem; font-weight:400; opacity:0.8;">Inmediato / Crítico</span>
+                    </button>
+                    <button class="btn-triage btn-negro" onclick="evaluateTriage('NEGRO')">
+                        <i class="fa-solid fa-skull"></i> NEGRO
+                        <span style="font-size:0.75rem; font-weight:400; opacity:0.8;">Fallecido / No salvable</span>
+                    </button>
+                </div>
+
+                <div id="triage-feedback" class="feedback-box"></div>
+            </div>
+        </section>
+
+        <section id="evaluacion" style="padding-top: 6rem;">
+            <div class="section-title">
+                <h2>Evaluación de Competencia Avanzada</h2>
+                <p>Pon a prueba tus fundamentos científicos en medicina prehospitalaria y soporte vital cardíaco y de trauma.</p>
+            </div>
+
+            <div class="quiz-container">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h4 id="quiz-question-title" style="font-size: 1.35rem; font-weight: 700;">Pregunta de evaluación científica</h4>
+                    <span id="quiz-progress" style="font-family: var(--font-mono); color: var(--accent-primary);">Progreso: 1/5</span>
+                </div>
+
+                <p id="quiz-question-text" style="font-size: 1.1rem; color: var(--text-muted); background: rgba(255,255,255,0.01); padding: 1.5rem; border-left: 3px solid var(--accent-primary); border-radius: 4px;"></p>
+
+                <ul id="quiz-options" class="options-list">
+                    </ul>
+                
+                <div id="quiz-explanation" class="feedback-box" style="margin-top:2rem;"></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="logo">
+                <i class="fa-solid fa-heart-pulse"></i> PHM CORE
+            </div>
+            <div class="footer-credits">
+                Plataforma Médica Educativa de Alto Rendimiento &copy; 2026
+            </div>
+        </div>
+        <p style="font-size: 0.8rem; color: var(--text-muted);">Desarrollado bajo estrictos estándares académicos de medicina de emergencias y guías internacionales PHTLS e ITLS.</p>
+    </footer>
+
+    <script>
+        /* ==========================================================================
+           DATOS DEL SIMULADOR DE TRIAGE START
+           ========================================================================== */
+        const triageCases = [
+            {
+                description: "Víctima de eyección de vehículo motorizado a alta velocidad. Se encuentra postrada en el pavimento, inmóvil.",
+                ambulatorio: "No",
+                respiracion: "36 rpm (Taquipnea severa)",
+                perfusion: "Pulso radial débil y filiforme",
+                mental: "No responde a órdenes verbales",
+                correct: "ROJO",
+                explanation: "La frecuencia respiratoria es mayor a 30 por minuto, lo cual clasifica automáticamente al paciente como prioridad ROJA (Inmediata) según el algoritmo START."
+            },
+            {
+                description: "Paciente masculino atrapado por colapso estructural. Presenta deformidad evidente en miembro inferior derecho con sangrado controlado.",
+                ambulatorio: "No",
+                respiracion: "22 rpm",
+                perfusion: "Llenado capilar de 1.5 segundos, pulso radial presente",
+                mental: "Orientado, responde órdenes sencillas adecuadamente",
+                correct: "AMARILLO",
+                explanation: "El paciente no deambula, pero sus funciones vitales (Respiración < 30, Perfusión adecuada y Estado mental intacto) están estables. Su prioridad es AMARILLO (Diferido)."
+            },
+            {
+                description: "Mujer caminando desorientada cerca de la zona de impacto de una explosión industrial. Presenta abrasiones dérmicas leves en rostro.",
+                ambulatorio: "Sí",
+                respiracion: "18 rpm",
+                perfusion: "Pulso radial fuerte y rítmico",
+                mental: "Consciente pero con crisis de ansiedad leve",
+                correct: "VERDE",
+                explanation: "Todo paciente que tenga la capacidad de deambular por sí mismo en la escena es clasificado inicialmente como VERDE (Leve) en el sistema START."
+            },
+            {
+                description: "Paciente pediátrico en colisión vehicular masiva. Se encuentra sin movimientos respiratorios aparentes tras apertura manual de la vía aérea.",
+                ambulatorio: "No",
+                respiracion: "Apneico (0 rpm)",
+                perfusion: "Ausencia de pulso carotídeo detectado",
+                mental: "Inconsciente, arreflexia total",
+                correct: "NEGRO",
+                explanation: "La ausencia de respiración espontánea tras maniobras básicas de apertura de la vía aérea dictamina el estatus de NEGRO (Fallecido o no salvable en triage de masas)."
+            },
+            {
+                description: "Víctima de atropellamiento. Presenta trauma craneoencefálico cerrado. Respira a 24 rpm, pulso radial presente.",
+                ambulatorio: "No",
+                respiracion: "24 rpm",
+                perfusion: "Llenado capilar de 1.8 segundos",
+                mental: "Incapaz de seguir órdenes directas (Inconsciente)",
+                correct: "ROJO",
+                explanation: "A pesar de tener respiración y perfusión dentro de límites aceptables, el compromiso del estado mental (incapaz de seguir órdenes) eleva la prioridad inmediatamente a ROJO."
+            }
+        ];
+
+        let currentTriageIndex = 0;
+        let triageScore = 0;
+
+        /* ==========================================================================
+           DATOS DEL EXAMEN CLÍNICO (QUIZ)
+           ========================================================================== */
+        const quizQuestions = [
+            {
+                question: "¿Cuál es la intervención de primera línea absoluta ante un paciente de trauma con una amputación traumática de extremidad inferior y sangrado pulsátil profuso?",
+                options: [
+                    "Apertura inmediata de la vía aérea mediante tracción mandibular.",
+                    "Administración rápida de un bolo de 1000cc de solución salina caliente.",
+                    "Aplicación inmediata de un torniquete táctico proximal al sitio de la lesión.",
+                    "Colocación de una máscara de no reinhalación a 15 litros por minuto."
+                ],
+                correct: 2,
+                explanation: "Bajo los lineamientos modernos del PHTLS y el protocolo XABCDE, la letra 'X' (Hemorragia exanguinante) precede a todo. El control hemodinámico local con torniquete salva vidas antes de evaluar la vía aérea."
+            },
+            {
+                question: "Durante la evaluación de la 'B' (Ventilación) en un paciente con trauma torácico cerrado, se observa ausencia de murmullo vesicular izquierdo, desviación traqueal contralateral e hipotensión refractaria. ¿Qué cuadro clínico sospecha?",
+                options: [
+                    "Taponamiento cardíaco agudo.",
+                    "Neumotórax a tensión izquierdo.",
+                    "Hemotórax masivo derecho.",
+                    "Contusión pulmonar bilateral."
+                ],
+                correct: 1,
+                explanation: "La triada de ausencia de ruidos respiratorios, desviación traqueal e hipotensión (shock obstructivo) es patognomónica del Neumotórax a Tensión. Requiere descompresión con aguja inmediata."
+            },
+            {
+                question: "¿Qué define el principio de los 'Minutos de Platino' en la atención prehospitalaria del trauma severo?",
+                options: [
+                    "El tiempo máximo de 10 minutos que el equipo asistencial debe permanecer en la escena realizando maniobras críticas indispensables antes de iniciar el traslado.",
+                    "El intervalo de tiempo óptimo para administrar fármacos fibrinolíticos en un infarto de miocardio.",
+                    "Los primeros 10 minutos de reanimación cardiopulmonar avanzada antes de declarar el cese de funciones.",
+                    "El tiempo de transporte en ambulancia aérea desde zonas rurales lejanas."
+                ],
+                total: 0,
+                correct: 0,
+                explanation: "Los 'Minutos de Platino' dictan que el personal prehospitalario no debe pasar más de 10 minutos en la escena estabilizando al paciente crítico; el resto de la Hora Dorada pertenece al traslado y resolución quirúrgica."
+            },
+            {
+                question: "Un paciente adulto presenta quemaduras por fuego que comprometen la totalidad de la piel de ambos miembros inferiores por completo y la cara anterior del abdomen. Usando la Regla de los 9 de Wallace, ¿cuál es el porcentaje de superficie corporal quemada (SCQ)?",
+                options: [
+                    "27%",
+                    "45%",
+                    "36%",
+                    "54%"
+                ],
+                correct: 1,
+                explanation: "Cada miembro inferior completo equivale al 18% (18% x 2 = 36%). La cara anterior del abdomen equivale al 9%. Sumando ambos componentes da un total de 45% de Superficie Corporal Quemada."
+            },
+            {
+                question: "¿Cuál es la dosis estándar de Adrenalina y la frecuencia de administración indicada en el protocolo de RCP avanzado de la AHA para un ritmo no desfibrilable (Asistolia)?",
+                options: [
+                    "1 mg por vía IV/IO administrado cada 3 a 5 minutos.",
+                    "0.5 mg por vía subcutánea administrado de forma continua.",
+                    "2 mg por vía endotraqueal administrado únicamente una vez.",
+                    "1 mg por vía IV administrado estrictamente cada 10 minutos."
+                ],
+                correct: 0,
+                explanation: "Tanto para ritmos desfibrilables como no desfibrilables, la Adrenalina (Epinefrina) se administra a dosis de 1 mg IV/IO en intervalos de 3 a 5 minutos durante el ciclo de reanimación."
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let quizScore = 0;
+
+        /* ==========================================================================
+           INICIALIZACIÓN Y CONTROLADORES DE EVENTOS
+           ========================================================================== */
+        document.addEventListener("DOMContentLoaded", () => {
+            // Actualizar estadísticas dinámicas decorativas
+            document.getElementById("stat-cases").innerText = triageCases.length + quizQuestions.length;
+            
+            // Iniciar componentes interactivos
+            loadTriageCase();
+            loadQuizQuestion();
+            setupNavbarScroll();
+        });
+
+        // Manejo de navegación activa y scroll fluido
+        function setupNavbarScroll() {
+            const links = document.querySelectorAll(".nav-links a");
+            window.addEventListener("scroll", () => {
+                let current = "";
+                const sections = document.querySelectorAll("section, header");
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 150) {
+                        current = section.getAttribute("id");
+                    }
+                });
+                links.forEach(link => {
+                    link.classList.remove("active");
+                    if (link.getAttribute("href").includes(current)) {
+                        link.classList.add("active");
+                    }
+                });
+            });
+        }
+
+        /* ==========================================================================
+           LÓGICA DEL EXPLORADOR PROTOCOLAR XABCDE
+           ========================================================================== */
+        function switchProtocol(index) {
+            const tabs = document.querySelectorAll(".protocol-tab");
+            const panels = document.querySelectorAll(".content-panel");
+            
+            tabs.forEach(tab => tab.classList.remove("active"));
+            panels.forEach(panel => panel.classList.remove("active"));
+            
+            tabs[index].classList.add("active");
+            panels[index].classList.add("active");
+        }
+
+        /* ==========================================================================
+           LÓGICA DEL SIMULADOR DE TRIAGE
+           ========================================================================== */
+        function loadTriageCase() {
+            const currentCase = triageCases[currentTriageIndex];
+            document.getElementById("sim-case-num").innerText = currentTriageIndex + 1;
+            document.getElementById("case-description").innerText = currentCase.description;
+            document.getElementById("p-ambulatorio").innerText = currentCase.ambulatorio;
+            document.getElementById("p-respiracion").innerText = currentCase.respiracion;
+            document.getElementById("p-perfusion").innerText = currentCase.perfusion;
+            document.getElementById("p-mental").innerText = currentCase.mental;
+            
+            const feedbackBox = document.getElementById("triage-feedback");
+            feedbackBox.style.display = "none";
+        }
+
+        function evaluateTriage(selectedCategory) {
+            const currentCase = triageCases[currentTriageIndex];
+            const feedbackBox = document.getElementById("triage-feedback");
+            feedbackBox.style.display = "block";
+            
+            if (selectedCategory === currentCase.correct) {
+                triageScore += 20;
+                document.getElementById("sim-score").innerText = triageScore;
+                feedbackBox.style.background = "rgba(16, 185, 129, 0.15)";
+                feedbackBox.style.border = "1px solid var(--color-verde)";
+                feedbackBox.innerHTML = `<strong><i class="fa-solid fa-circle-check"></i> ¡Decisión Correcta!</strong><p style="font-size:0.9rem; margin-top:0.5rem;">${currentCase.explanation}</p>`;
+            } else {
+                feedbackBox.style.background = "rgba(239, 68, 68, 0.15)";
+                feedbackBox.style.border = "1px solid var(--color-rojo)";
+                feedbackBox.innerHTML = `<strong><i class="fa-solid fa-circle-xmark"></i> Error Clínico Diagnóstico</strong><p style="font-size:0.9rem; margin-top:0.5rem;">Respuesta correcta: <span style="color:var(--accent-primary)">${currentCase.correct}</span>. ${currentCase.explanation}</p>`;
+            }
+
+            setTimeout(() => {
+                currentTriageIndex++;
+                if (currentTriageIndex < triageCases.length) {
+                    loadTriageCase();
+                } else {
+                    document.querySelector(".simulator-layout").innerHTML = `
+                        <div style="text-align:center; padding: 3rem 0;">
+                            <i class="fa-solid fa-square-poll-vertical" style="font-size:4rem; color:var(--accent-primary); margin-bottom:1.5rem;"></i>
+                            <h3>Simulación de Triage Finalizada</h3>
+                            <p style="color:var(--text-muted); margin-top:1rem;">Has acumulado un rendimiento operativo de <strong>${triageScore}/100 puntos</strong> en incidentes críticos con múltiples víctimas.</p>
+                            <button onclick="resetTriageSimulator()" style="margin-top:2rem; padding:1rem 2rem; background:transparent; border:1px solid var(--accent-primary); color:var(--accent-primary); border-radius:10px; font-weight:600; cursor:pointer; transition:var(--transition-smooth);">Reiniciar Simulación</button>
+                        </div>
+                    `;
+                }
+            }, 5000);
+        }
+
+        function resetTriageSimulator() {
+            currentTriageIndex = 0;
+            triageScore = 0;
+            location.reload(); // Recarga simple para restaurar layout del DOM original de forma limpia
+        }
+
+        /* ==========================================================================
+           LÓGICA DEL SIMULADOR DE EXAMEN CLÍNICO (QUIZ)
+           ========================================================================== */
+        function loadQuizQuestion() {
+            const currentQuestion = quizQuestions[currentQuizIndex];
+            document.getElementById("quiz-progress").innerText = `Pregunta: ${currentQuizIndex + 1}/${quizQuestions.length}`;
+            document.getElementById("quiz-question-text").innerText = currentQuestion.question;
+            
+            const optionsList = document.getElementById("quiz-options");
+            optionsList.innerHTML = "";
+            
+            currentQuestion.options.forEach((option, idx) => {
+                const li = document.createElement("li");
+                li.className = "option-item";
+                li.innerHTML = `
+                    <div class="radio-circle"></div>
+                    <span>${option}</span>
+                `;
+                li.onclick = () => checkQuizAnswer(idx, li);
+                optionsList.appendChild(li);
+            });
+
+            document.getElementById("quiz-explanation").style.display = "none";
+        }
+
+        function checkQuizAnswer(selectedIdx, element) {
+            const currentQuestion = quizQuestions[currentQuizIndex];
+            const explanationBox = document.getElementById("quiz-explanation");
+            const items = document.querySelectorAll(".option-item");
+            
+            // Deshabilitar clics adicionales
+            items.forEach(item => item.style.pointerEvents = "none");
+            
+            explanationBox.style.display = "block";
+            
+            if (selectedIdx === currentQuestion.correct) {
+                element.classList.add("correct");
+                quizScore++;
+                explanationBox.style.background = "rgba(16, 185, 129, 0.15)";
+                explanationBox.style.border = "1px solid var(--color-verde)";
+                explanationBox.innerHTML = `<strong><i class="fa-solid fa-graduation-cap"></i> Sustentación Científica Correcta:</strong><p style="font-size:0.9rem; margin-top:0.5rem;">${currentQuestion.explanation}</p>`;
+            } else {
+                element.classList.add("incorrect");
+                items[currentQuestion.correct].classList.add("correct");
+                explanationBox.style.background = "rgba(239, 68, 68, 0.15)";
+                explanationBox.style.border = "1px solid var(--color-rojo)";
+                explanationBox.innerHTML = `<strong><i class="fa-solid fa-triangle-exclamation"></i> Diagnóstico Incorrecto:</strong><p style="font-size:0.9rem; margin-top:0.5rem;">${currentQuestion.explanation}</p>`;
+            }
+
+            setTimeout(() => {
+                currentQuizIndex++;
+                if (currentQuizIndex < quizQuestions.length) {
+                    loadQuizQuestion();
+                } else {
+                    document.getElementById("evaluacion").innerHTML = `
+                        <div class="quiz-container" style="text-align:center; padding: 4rem 2rem;">
+                            <i class="fa-solid fa-award" style="font-size:4.5rem; color:var(--accent-primary); margin-bottom:1.5rem;"></i>
+                            <h3>Evaluación de Competencia Completada</h3>
+                            <p style="color:var(--text-muted); font-size:1.1rem; margin-top:1rem;">Tu puntaje de precisión teórica final es de: <strong style="color:#fff; font-size:1.5rem;">${quizScore} / ${quizQuestions.length}</strong> aciertos.</p>
+                            <p style="font-size:0.9rem; color:var(--text-muted); max-width:500px; margin: 1rem auto 0 auto;">Este resultado demuestra tu nivel de retención sobre protocolos internacionales de soporte de vida extrahospitalario.</p>
+                        </div>
+                    `;
+                }
+            }, 6000);
+        }
+    </script>
+</body>
+</html>
